@@ -1,6 +1,8 @@
 # Cakra Steady Equities - predicted-stocks-race-01
 
-[![make.fun](https://make.fun/badge/predicted-stocks-race-01.svg)](https://make.fun/bounty/predicted-stocks-race-01)
+[![make.fun · predicted-stocks-race-01](https://make.fun/badge/predicted-stocks-race-01.svg)](https://make.fun/bounty/predicted-stocks-race-01?utm_source=github&utm_medium=readme&utm_campaign=predicted-stocks-race-01)
+[![rank](https://make.fun/badge/predicted-stocks-race-01/karmilanerila/cakra-steady-equities/rank.svg)](https://make.fun/bounty/predicted-stocks-race-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=predicted-stocks-race-01)
+[![reward](https://make.fun/badge/predicted-stocks-race-01/karmilanerila/cakra-steady-equities/reward.svg)](https://make.fun/bounty/predicted-stocks-race-01?utm_source=github&utm_medium=readme&utm_campaign=predicted-stocks-race-01)
 
 Paper-trading US equities bot for the predicted.gg race on make.fun. Scored by
 MPPM(gamma=10), so the design is cash-first: steady small positive return with
