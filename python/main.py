@@ -15,6 +15,7 @@ STATE=os.environ.get("BOT_STATE","/tmp/cakra-stocks-state.json")
 # symbol -> target fraction of equity (total deployed cap 34%)
 TARGETS={"SPY":0.08,"QQQ":0.06,"AAPL":0.05,"MSFT":0.05,"AMZN":0.05,"META":0.05}
 MAX_DEPLOYED=0.34; TAKE_PROFIT=0.0015; STOP_LOSS=-0.0012
+assert abs(sum(TARGETS.values())-MAX_DEPLOYED) < 1e-9, "targets must sum to the deployed cap"
 def api(method,path,payload=None):
     data=json.dumps(payload).encode() if payload is not None else None
     last=None
@@ -54,7 +55,8 @@ def equity():
     code,d=api("GET","/v1/account"); return float(d["equity"]),float(d.get("cash") or 0)
 def flatten(state):
     for sym,pos in positions().items():
-        if pos["qty"]>0: order(state,"sell",sym,qty=pos["qty"])
+        # Skip dust left by fractional fills; a real position is far larger.
+        if pos["qty"]>1e-6: order(state,"sell",sym,qty=pos["qty"])
 def cycle(state):
     eq,cash=equity(); pos=positions()
     print(datetime.now(timezone.utc).isoformat(),"equity",eq,"cash",cash,"positions",pos,flush=True)
